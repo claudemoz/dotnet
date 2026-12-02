@@ -88,12 +88,23 @@ public class MacroCommande(string libelle, params ICommande[] commandes) : IComm
     }
 }
 
-#pragma warning disable CS9113 // retirer ces lignes quand le paramètre est utilisé (bonus)
 // Bonus
 public class Reinitialiser(Configuration config) : ICommande
 {
+    private IInstantane? _sauvegarde;
+
     public string Libelle => "Réinitialiser";
-    public void Executer() => throw new NotImplementedException();
-    public void Annuler() => throw new NotImplementedException();
+
+    public void Executer()
+    {
+        _sauvegarde = config.Sauvegarder(); // l'inverse ne se calcule pas : on garde tout l'état
+        config.Couleur = "blanc";
+        config.ViderOptions();
+    }
+
+    public void Annuler()
+    {
+        if (_sauvegarde is not null)
+            config.Restaurer(_sauvegarde);
+    }
 }
-#pragma warning restore CS9113

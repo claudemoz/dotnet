@@ -20,9 +20,20 @@ public class Configuration(string modele)
         $"{Modele} {Couleur} [{string.Join(", ", _options)}]";
 
     // Bonus : le memento
-    public IInstantane Sauvegarder() => throw new NotImplementedException();
+    public IInstantane Sauvegarder() => new Instantane(Couleur, [.. _options]); // copie de la liste
 
-    public void Restaurer(IInstantane sauvegarde) => throw new NotImplementedException();
+    public void Restaurer(IInstantane sauvegarde)
+    {
+        if (sauvegarde is not Instantane instantane)
+            throw new ArgumentException("Sauvegarde inconnue pour cette configuration.", nameof(sauvegarde));
+
+        Couleur = instantane.Couleur;
+        _options.Clear();
+        _options.AddRange(instantane.Options);
+    }
+
+    /// <summary>Le memento : privé et imbriqué, seule la Configuration peut lire son contenu.</summary>
+    private sealed record Instantane(string Couleur, IReadOnlyList<string> Options) : IInstantane;
 }
 
 /// <summary>Une sauvegarde opaque de la configuration (bonus).</summary>

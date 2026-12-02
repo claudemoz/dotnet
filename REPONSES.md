@@ -1,6 +1,6 @@
 # TP 3 · Réponses
 
-Binôme :
+Binôme : Claude TSIANGANA
 
 ## Partie A · Observer
 
@@ -79,4 +79,5 @@ classDiagram
 
 ## Bonus · Memento
 
-10.
+10. - **Mémoriser une seule valeur** (comme `ChangerCouleur`, approche Command « classique ») quand l'action ne touche qu'une petite partie de l'état et qu'on sait calculer son inverse à partir de peu d'informations. C'est léger en mémoire, ce qui compte avec un long historique, et précis : seule la partie modifiée est restaurée.
+    - **Mémoriser tout l'état** (Memento, comme `Reinitialiser`) quand l'inverse ne se calcule pas, parce que l'action efface beaucoup d'informations d'un coup (couleur, toutes les options et leur ordre), ou quand l'état est trop complexe pour reconstruire l'inverse à la main. C'est plus coûteux en mémoire, mais simple et sûr. Le memento reste opaque (`IInstantane`, type privé imbriqué), donc l'encapsulation de `Configuration` est préservée : la commande garde la sauvegarde sans pouvoir la lire.
