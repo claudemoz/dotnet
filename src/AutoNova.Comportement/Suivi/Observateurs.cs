@@ -2,12 +2,21 @@ namespace AutoNova.Comportement.Suivi;
 
 // Partie A.2 : les observateurs concrets
 
-#pragma warning disable CS9113 // retirer ces lignes quand le paramètre est utilisé
 public class AvisClient(IMessagerie messagerie) : IObservateurCommande
-#pragma warning restore CS9113
 {
-    public void StatutModifie(Commande commande, Statut ancien, Statut nouveau) =>
-        throw new NotImplementedException();
+    public void StatutModifie(Commande commande, Statut ancien, Statut nouveau)
+    {
+        var etat = nouveau switch
+        {
+            Statut.Expediee => "expédiée",
+            Statut.Livree => "livrée",
+            Statut.Annulee => "annulée",
+            _ => null, // retour en préparation : rien à envoyer
+        };
+
+        if (etat is not null)
+            messagerie.Envoyer(commande.EmailClient, $"Votre commande {commande.Numero} est {etat}");
+    }
 }
 
 public class JournalDeSuivi : IObservateurCommande
@@ -15,13 +24,17 @@ public class JournalDeSuivi : IObservateurCommande
     public List<string> Lignes { get; } = [];
 
     public void StatutModifie(Commande commande, Statut ancien, Statut nouveau) =>
-        throw new NotImplementedException();
+        Lignes.Add($"{commande.Numero} : {ancien} -> {nouveau}");
 }
 
-#pragma warning disable CS9113
 public class EnqueteSatisfaction(IMessagerie messagerie) : IObservateurCommande
-#pragma warning restore CS9113
 {
-    public void StatutModifie(Commande commande, Statut ancien, Statut nouveau) =>
-        throw new NotImplementedException();
+    public void StatutModifie(Commande commande, Statut ancien, Statut nouveau)
+    {
+        if (nouveau != Statut.Livree)
+            return;
+
+        messagerie.Envoyer(commande.EmailClient, $"Donnez votre avis sur la commande {commande.Numero}");
+        commande.Desabonner(this); // une seule enquête par commande
+    }
 }

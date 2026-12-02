@@ -10,3 +10,4 @@
 /Users/ctsiangana/development/dotnet/depart/src/AutoNova.Comportement/obj/Debug/net10.0/AutoNova.Comportement.pdb
 /Users/ctsiangana/development/dotnet/depart/src/AutoNova.Comportement/obj/Debug/net10.0/ref/AutoNova.Comportement.dll
 /Users/ctsiangana/development/dotnet/depart/src/AutoNova.Comportement/obj/Debug/net10.0/AutoNova.9617D263.Up2Date
+/Users/ctsiangana/development/dotnet/depart/src/AutoNova.Comportement/obj/Debug/net10.0/AutoNova.Comportement.sourcelink.json

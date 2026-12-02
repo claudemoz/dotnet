@@ -98,3 +98,4 @@
 /Users/ctsiangana/development/dotnet/depart/tests/AutoNova.Comportement.Tests/obj/Debug/net10.0/AutoNova.Comportement.Tests.pdb
 /Users/ctsiangana/development/dotnet/depart/tests/AutoNova.Comportement.Tests/obj/Debug/net10.0/AutoNova.Comportement.Tests.genruntimeconfig.cache
 /Users/ctsiangana/development/dotnet/depart/tests/AutoNova.Comportement.Tests/obj/Debug/net10.0/ref/AutoNova.Comportement.Tests.dll
+/Users/ctsiangana/development/dotnet/depart/tests/AutoNova.Comportement.Tests/obj/Debug/net10.0/AutoNova.Comportement.Tests.sourcelink.json
