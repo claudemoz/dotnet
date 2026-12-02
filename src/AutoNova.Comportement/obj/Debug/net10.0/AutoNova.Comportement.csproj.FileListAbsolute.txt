@@ -1,0 +1,12 @@
+/Users/ctsiangana/development/dotnet/depart/src/AutoNova.Comportement/bin/Debug/net10.0/AutoNova.Comportement.deps.json
+/Users/ctsiangana/development/dotnet/depart/src/AutoNova.Comportement/bin/Debug/net10.0/AutoNova.Comportement.dll
+/Users/ctsiangana/development/dotnet/depart/src/AutoNova.Comportement/bin/Debug/net10.0/AutoNova.Comportement.pdb
+/Users/ctsiangana/development/dotnet/depart/src/AutoNova.Comportement/obj/Debug/net10.0/AutoNova.Comportement.GeneratedMSBuildEditorConfig.editorconfig
+/Users/ctsiangana/development/dotnet/depart/src/AutoNova.Comportement/obj/Debug/net10.0/AutoNova.Comportement.AssemblyInfoInputs.cache
+/Users/ctsiangana/development/dotnet/depart/src/AutoNova.Comportement/obj/Debug/net10.0/AutoNova.Comportement.AssemblyInfo.cs
+/Users/ctsiangana/development/dotnet/depart/src/AutoNova.Comportement/obj/Debug/net10.0/AutoNova.Comportement.csproj.CoreCompileInputs.cache
+/Users/ctsiangana/development/dotnet/depart/src/AutoNova.Comportement/obj/Debug/net10.0/AutoNova.Comportement.dll
+/Users/ctsiangana/development/dotnet/depart/src/AutoNova.Comportement/obj/Debug/net10.0/refint/AutoNova.Comportement.dll
+/Users/ctsiangana/development/dotnet/depart/src/AutoNova.Comportement/obj/Debug/net10.0/AutoNova.Comportement.pdb
+/Users/ctsiangana/development/dotnet/depart/src/AutoNova.Comportement/obj/Debug/net10.0/ref/AutoNova.Comportement.dll
+/Users/ctsiangana/development/dotnet/depart/src/AutoNova.Comportement/obj/Debug/net10.0/AutoNova.9617D263.Up2Date
