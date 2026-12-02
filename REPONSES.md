@@ -53,26 +53,29 @@ classDiagram
 
 ## Partie B · Command
 
-4.
+4. Participants :
 
 | Participant | Classe(s) |
 |---|---|
-| Command | |
-| ConcreteCommand | |
-| Invoker | |
-| Receiver | |
+| Command | `ICommande` |
+| ConcreteCommand | `AjouterOption`, `RetirerOption`, `ChangerCouleur`, `MacroCommande` |
+| Invoker | `Historique` |
+| Receiver | `Configuration` |
 
-5.
+5. Pour annuler, une commande doit pouvoir revenir à l'état d'avant. `AjouterOption` n'a besoin de rien mémoriser : l'inverse d'« ajouter GPS » est « retirer GPS », et ses paramètres de construction suffisent. En revanche, `ChangerCouleur` écrase l'ancienne couleur et `RetirerOption` perd la position de l'option. Ces informations n'existent plus après `Executer`. Chaque commande doit donc les **capturer dans un champ au moment de l'exécution** (`_ancienneCouleur`, `_position`) pour que `Annuler` puisse remettre la couleur d'avant ou réinsérer l'option à la même place.
 
-6.
+6. `MacroCommande` combine **Command** et **Composite** : c'est une `ICommande` composée d'autres `ICommande`, que l'`Historique` traite exactement comme une commande simple, d'où un seul Ctrl+Z pour tout le pack. L'annulation se fait dans l'ordre inverse parce que chaque commande a été exécutée sur l'état laissé par la précédente et a mémorisé cet état-là. Il faut donc défaire comme une pile, en commençant par la plus récente. Exemple : rouge puis noir. Annuler « noir » remet rouge, puis annuler « rouge » remet blanc. Dans l'ordre direct, annuler « rouge » remettrait blanc, puis annuler « noir » remettrait rouge, ce qui est faux.
 
 ## Partie C · Chain of Responsibility
 
-7.
+7. - **Ouvert/fermé et responsabilité unique** : chaque règle vit dans sa propre classe, testable seule (voir `ControleEspion`). Pour ajouter une règle, on écrit un nouveau maillon sans toucher aux contrôles existants, alors qu'avec trois `if` il faudrait modifier la méthode `Verifier` à chaque fois.
+   - **Chaîne configurable** : l'ordre et la composition se décident à l'assemblage (`a.Puis(b).Puis(c)`) et non dans le code des règles. On peut donc construire plusieurs chaînes, par exemple une chaîne standard et une chaîne « flottes », réordonner les maillons ou en retirer un, sans modifier aucune classe. L'émetteur de la demande ne connaît que le premier maillon.
 
-8.
+8. On crée une nouvelle classe `ControleSolvabilite : Controle` qui implémente `MotifDeRefus`. Ensuite, on modifie seulement l'assemblage dans `ChaineDeControles.Standard` pour la placer en tête : `solvabilite.Puis(stock).Puis(acompte).Puis(remise)`, puis on renvoie `solvabilite` comme premier maillon. Aucun contrôle existant ni la classe `Controle` ne changent.
 
-9.
+9. Les deux enchaînent des objets, mais avec des intentions opposées :
+   - `MacroCommande` (Composite + Command) **exécute toutes** ses commandes pour former une seule action, avec un « tout ou rien ». Chaque élément agit et modifie l'état.
+   - La chaîne de `Controle` cherche **le premier** maillon qui prend en charge la demande, ici celui qui la refuse, et **s'arrête** dès qu'il l'a trouvé. Les maillons ne modifient rien : ils décident. L'intention est de découpler l'émetteur de celui qui traitera la demande, pas d'agréger des actions.
 
 ## Bonus · Memento
 
