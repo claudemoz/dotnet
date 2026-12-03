@@ -1,9 +1,7 @@
 RÉPONSES RÉDIGÉES
-=================
 
 
-QUESTION 1 · FACTORY METHOD
----------------------------
+QUESTION 1: FACTORY METHOD
 
 Dans le code de départ, ajouter le ferry demandait de :
   - créer ReservationFerry et GuichetFerry (qui appelle base("ferry")) ;
@@ -27,8 +25,7 @@ exemple à partir d'un menu ou d'une configuration, il faudra un switch quelque
 part pour choisir le bon guichet. Le problème est déplacé, pas supprimé.
 
 
-QUESTION 2 · BUILDER
---------------------
+QUESTION 2: BUILDER
 
   - Lisibilité et risque d'erreur : avec 8 paramètres positionnels, dont
     plusieurs du même type (depart/retour en DateOnly, prixNuit/
@@ -50,8 +47,7 @@ obligatoires et faciles à distinguer. Par exemple, Offre(string Hebergement,
 decimal PrixTotal) ou RetardVol : un constructeur ou un record suffit.
 
 
-QUESTION 3 · ADAPTER
---------------------
+QUESTION 3: ADAPTER
 
 Seul AdaptateurHotelio change : la conversion NightlyRateCents / 100m devient
 une conversion de dollars en euros. Il vaut mieux injecter un service de taux
@@ -74,8 +70,7 @@ On pourrait au moins journaliser l'erreur, ou renvoyer un résultat qui indique
 l'état du fournisseur (disponible ou en panne).
 
 
-QUESTION 4 · DECORATOR
-----------------------
+QUESTION 4: DECORATOR
 
 Ancienne conception : avec 3 options, il y a 2^3 = 8 combinaisons. Sans
 compter le séjour sans option, il fallait 7 sous-classes : 3 avec une option,
@@ -108,8 +103,7 @@ On peut aussi rendre les constructeurs des options internal, pour que seul ce
 point de construction puisse les créer.
 
 
-QUESTION 5 · OBSERVER
----------------------
+QUESTION 5: OBSERVER
 
 À créer : une classe ServiceClient qui implémente IObservateurVol, avec sa
 méthode SurRetard.
@@ -136,8 +130,7 @@ avoir prévenu tous les abonnés.
     if (erreurs.Count > 0) throw new AggregateException(erreurs);
 
 
-QUESTION 6 · NOUVELLE EXIGENCE : LOCATION DE VOITURES
------------------------------------------------------
+QUESTION 6: NOUVELLE EXIGENCE : LOCATION DE VOITURES
 
   - ADAPTER, pour les 3 loueurs qui ont chacun leur API : une interface
     ILoueurVoiture et un adaptateur par loueur, sur le modèle de
