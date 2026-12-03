@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Evasion.Formules.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5919387e76d439297aeb2ff3b31ae4d5667bd27f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a20d74a19d61669fdf79a8a93342742b8ca4279e")]
 [assembly: System.Reflection.AssemblyProductAttribute("Evasion.Formules.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Evasion.Formules.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
