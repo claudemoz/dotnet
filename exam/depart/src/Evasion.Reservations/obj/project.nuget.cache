@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "L7XJMn7sB84=",
+  "success": true,
+  "projectFilePath": "/Users/ctsiangana/development/dotnet/depart/exam/depart/src/Evasion.Reservations/Evasion.Reservations.csproj",
+  "expectedPackageFiles": [
+    "/Users/ctsiangana/.nuget/packages/microsoft.netcore.app.ref/10.0.15/microsoft.netcore.app.ref.10.0.15.nupkg.sha512",
+    "/Users/ctsiangana/.nuget/packages/microsoft.aspnetcore.app.ref/10.0.15/microsoft.aspnetcore.app.ref.10.0.15.nupkg.sha512"
+  ],
+  "logs": []
+}

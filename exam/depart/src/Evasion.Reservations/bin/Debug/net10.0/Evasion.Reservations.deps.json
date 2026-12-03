@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Evasion.Reservations/1.0.0": {
+        "runtime": {
+          "Evasion.Reservations.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Evasion.Reservations/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
