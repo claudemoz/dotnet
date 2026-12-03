@@ -1,0 +1,173 @@
+RÉPONSES RÉDIGÉES
+=================
+
+
+QUESTION 1 · FACTORY METHOD
+---------------------------
+
+Dans le code de départ, ajouter le ferry demandait de :
+  - créer ReservationFerry et GuichetFerry (qui appelle base("ferry")) ;
+  - MODIFIER ServiceReservation pour ajouter un cas "ferry" dans son switch.
+Le type était aussi passé sous forme de texte. Une faute de frappe comme "fery"
+n'était donc détectée qu'à l'exécution, par une NotSupportedException.
+
+Dans ma version, il suffit de créer ReservationFerry et GuichetFerry, qui
+redéfinit CreerReservation. Aucune classe existante n'est modifiée.
+
+Principe respecté : le principe ouvert/fermé (OCP). ServiceReservation est
+ouverte à l'extension, puisqu'on ajoute un guichet, et fermée à la
+modification. En plus, ServiceReservation dépend seulement de l'abstraction
+IReservation, et plus des classes concrètes (inversion des dépendances).
+
+Limite : il faut une sous-classe de guichet pour chaque type de réservation.
+On obtient deux hiérarchies parallèles (ReservationX et GuichetX) qui
+grandissent ensemble. Le choix de la réservation est aussi figé à la
+compilation. Si on doit choisir le guichet au moment de l'exécution, par
+exemple à partir d'un menu ou d'une configuration, il faudra un switch quelque
+part pour choisir le bon guichet. Le problème est déplacé, pas supprimé.
+
+
+QUESTION 2 · BUILDER
+--------------------
+
+  - Lisibilité et risque d'erreur : avec 8 paramètres positionnels, dont
+    plusieurs du même type (depart/retour en DateOnly, prixNuit/
+    prixTransportParVoyageur en decimal), on peut inverser deux valeurs sans
+    que le compilateur le signale. .Du(depart, retour).AvecHotel("Albergo Roma",
+    120m) dit au contraire clairement à quoi sert chaque valeur.
+  - Paramètres optionnels : l'hôtel, le transport et l'assurance sont
+    facultatifs. Le Builder applique les valeurs par défaut et évite d'écrire
+    null, 0m, 0m, false.
+  - Validation centralisée : Construire() vérifie les règles (destination
+    présente, retour après le départ) avant de créer l'objet. Comme le
+    constructeur est internal, aucun Sejour invalide ne peut exister, et
+    Sejour peut rester immuable.
+  - Réutilisation : un même enchaînement d'étapes peut décrire des séjours
+    types, comme le fait CatalogueSejours.WeekEndARome.
+
+Builder superflu : pour un objet simple, avec peu de paramètres, tous
+obligatoires et faciles à distinguer. Par exemple, Offre(string Hebergement,
+decimal PrixTotal) ou RetardVol : un constructeur ou un record suffit.
+
+
+QUESTION 3 · ADAPTER
+--------------------
+
+Seul AdaptateurHotelio change : la conversion NightlyRateCents / 100m devient
+une conversion de dollars en euros. Il vaut mieux injecter un service de taux
+de change que d'écrire le taux en dur.
+
+Les autres classes ne sont pas concernées :
+  - Comparateur, IFournisseurHebergement, Offre et HebergementsPartenaires ne
+    connaissent que l'interface de l'agence.
+  - L'adaptateur est le seul endroit où le code dépend de l'API Hotelio. Il
+    isole le reste du programme des changements du fournisseur.
+
+Inconvénient de traiter la panne comme une absence d'offre :
+  - La panne est masquée : on ne distingue plus « aucun hôtel disponible » de
+    « service en panne ». Le client peut croire qu'il n'y a rien à Lisbonne,
+    ou se voir proposer une offre plus chère alors que Hotelio aurait été
+    moins cher.
+  - Personne n'est alerté : il n'y a ni log ni supervision, et la panne peut
+    durer sans qu'on le remarque.
+On pourrait au moins journaliser l'erreur, ou renvoyer un résultat qui indique
+l'état du fournisseur (disponible ou en panne).
+
+
+QUESTION 4 · DECORATOR
+----------------------
+
+Ancienne conception : avec 3 options, il y a 2^3 = 8 combinaisons. Sans
+compter le séjour sans option, il fallait 7 sous-classes : 3 avec une option,
+3 avec deux options et 1 avec les trois. Il en faudrait encore plus si l'ordre
+des options comptait.
+
+Ma version : 3 classes (Assurance, Transfert, DemiPension), plus la classe
+abstraite Option, soit 4. Chaque nouvelle option ajoute une seule classe au
+lieu de doubler leur nombre.
+
+Les deux formules n'ont pas le même prix (séjour de base à 770 €,
+2 voyageurs) :
+  - Transfert(Assurance(séjour)) : 770 × 1,04 = 800,80, puis + 80 = 880,80 €
+  - Assurance(Transfert(séjour)) : (770 + 80) × 1,04 = 884,00 €
+
+L'assurance prend 4 % du prix de la formule qu'elle enveloppe. Si elle
+enveloppe le transfert, elle l'assure aussi. Le transfert et la demi-pension
+ajoutent un montant fixe, et leur ordre entre eux ne change rien. L'assurance,
+elle, multiplie le prix : sa position change le résultat.
+
+Garantir l'ordre : ne pas laisser le code client empiler les décorateurs
+lui-même, et passer par un point de construction unique :
+  - un Builder de formule (ConstructeurFormule), dont la méthode Construire()
+    applique toujours les options dans l'ordre choisi par le service
+    commercial, quel que soit l'ordre des appels AvecAssurance(),
+    AvecTransfert(), etc. ;
+  - ou une fabrique qui reçoit l'ensemble des options choisies et les applique
+    dans cet ordre.
+On peut aussi rendre les constructeurs des options internal, pour que seul ce
+point de construction puisse les créer.
+
+
+QUESTION 5 · OBSERVER
+---------------------
+
+À créer : une classe ServiceClient qui implémente IObservateurVol, avec sa
+méthode SurRetard.
+
+À modifier : rien dans Vol, qui ne connaît que l'interface. Il faut seulement
+ajouter vol.Abonner(new ServiceClient(...)) à l'endroit où les services sont
+abonnés.
+
+Si un abonné lève une exception : la boucle foreach de AnnoncerRetard
+s'arrête. Les abonnés suivants ne sont pas prévenus, et l'exception remonte
+jusqu'au code qui a appelé AnnoncerRetard. Un service défaillant empêche donc
+les autres d'être informés, alors qu'ils n'ont aucun lien entre eux.
+
+Solution : entourer chaque notification d'un try/catch dans la boucle, garder
+les exceptions, puis les journaliser, ou lever une AggregateException après
+avoir prévenu tous les abonnés.
+
+    var erreurs = new List<Exception>();
+    foreach (var abonne in _abonnes.ToList())
+    {
+        try { abonne.SurRetard(retard); }
+        catch (Exception e) { erreurs.Add(e); }
+    }
+    if (erreurs.Count > 0) throw new AggregateException(erreurs);
+
+
+QUESTION 6 · NOUVELLE EXIGENCE : LOCATION DE VOITURES
+-----------------------------------------------------
+
+  - ADAPTER, pour les 3 loueurs qui ont chacun leur API : une interface
+    ILoueurVoiture et un adaptateur par loueur, sur le modèle de
+    AdaptateurHotelio. Un comparateur de voitures ne dépend que de
+    l'interface.
+
+  - DECORATOR, pour les options GPS, siège enfant et conducteur
+    supplémentaire, combinables : une interface ILocation (description, prix) ;
+    LocationSimple et les décorateurs Gps, SiegeEnfant et
+    ConducteurSupplementaire.
+
+  - OBSERVER, pour prévenir le client si la voiture n'est plus disponible :
+    la réservation (le sujet) prévient ses IObservateurLocation, par exemple
+    une notification par SMS au client.
+
+  - FACTORY METHOD, pour vendre la location au guichet : ReservationVoiture et
+    GuichetVoiture, sur le modèle du ferry.
+
+  - BUILDER (facultatif), si la demande de location a beaucoup de paramètres
+    (dates, agence, catégorie, options) : un ConstructeurLocation.
+
+Classes inchangées : ServiceReservation, IReservation et les guichets
+existants (on ajoute seulement un guichet), IFournisseurHebergement,
+Comparateur, AdaptateurHotelio, IFormule et ses options, Vol et
+IObservateurVol. Les nouveautés s'ajoutent par de nouvelles classes, ce qui
+est l'objectif du principe ouvert/fermé.
+
+Classes à modifier :
+  - le code d'assemblage, c'est-à-dire l'endroit où l'on crée les loueurs et
+    où l'on abonne les observateurs ;
+  - si la voiture doit faire partie d'un séjour, Sejour et ConstructeurSejour
+    (par exemple une étape AvecVoiture(...)). Sejour a un constructeur à huit
+    paramètres qui n'a pas été conçu pour être étendu.

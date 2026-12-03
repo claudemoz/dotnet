@@ -9,7 +9,7 @@ public abstract class ServiceReservation
             throw new ArgumentOutOfRangeException(nameof(voyageurs), "Il faut au moins un voyageur.");
 
         IReservation reservation = CreerReservation(destination, voyageurs);
-        return $"{reservation.Description} - {reservation.Prix} € - frais de dossier {reservation.FraisDossier} €";
+        return $"{reservation.Description} · {reservation.Prix} € · frais de dossier {reservation.FraisDossier} €";
     }
 
     // Méthode de fabrique.

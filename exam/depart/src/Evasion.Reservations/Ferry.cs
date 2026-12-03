@@ -12,7 +12,7 @@ public class ReservationFerry : IReservation
         _voyageurs = voyageurs;
     }
 
-    public string Description => $"Ferry pour {_destination} - {_voyageurs} voyageur(s)";
+    public string Description => $"Ferry pour {_destination} · {_voyageurs} voyageur(s)";
     public decimal Prix => 72m * _voyageurs;
     public decimal FraisDossier => 15m;
 }

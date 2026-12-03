@@ -15,7 +15,9 @@ public class NotificationVoyageur : IObservateurVol
         _messagerie = messagerie;
     }
 
-    public void SurRetard(RetardVol retard) => throw new NotImplementedException();
+    public void SurRetard(RetardVol retard) =>
+        _messagerie.Envoyer(_telephone,
+            $"Vol {retard.Numero} retardé de {retard.Minutes} min, nouveau départ à {retard.HeureAffichee}");
 }
 
 // Ouvre un dossier d'indemnisation à partir de 3 heures (180 min) de retard.
@@ -24,5 +26,11 @@ public class AssuranceRetard : IObservateurVol
 {
     public List<string> Dossiers { get; } = [];
 
-    public void SurRetard(RetardVol retard) => throw new NotImplementedException();
+    private const int SeuilMinutes = 180;
+
+    public void SurRetard(RetardVol retard)
+    {
+        if (retard.Minutes >= SeuilMinutes)
+            Dossiers.Add($"{retard.Numero} : {retard.Minutes} min");
+    }
 }
